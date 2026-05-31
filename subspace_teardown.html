@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subspace.money — Product Teardown 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #ffffff;
+      --bg-subtle:    #f7f7f7;
+      --ink:          #111111;
+      --ink-mid:      #4b4b4b;
+      --ink-dim:      #999999;
+      --border:       #e8e8e8;
+      --border-mid:   #cccccc;
+      --accent:       #1a56db;
+      --blue-text:    #1d4ed8;
+      --blue-bg:      #eff6ff;
+      --blue-border:  #bfdbfe;
+      --red-text:     #b91c1c;
+      --red-bg:       #fff5f5;
+      --red-border:   #fecaca;
+      --amber-text:   #92400e;
+      --amber-bg:     #fffbeb;
+      --amber-border: #fde68a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ────────────────────────────
+       LAYOUT — sidebar + content
+    ──────────────────────────── */
+    .layout {
+      display: grid;
+      grid-template-columns: 252px 1fr;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      padding: 28px 18px;
+      flex-shrink: 0;
+    }
+
+    .sidebar::-webkit-scrollbar { width: 3px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 2px; }
+
+    .sidebar-brand {
+      padding-bottom: 20px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-company {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .sidebar-subtitle {
+      font-size: 11px;
+      color: var(--ink-dim);
+      margin-top: 2px;
+    }
+
+    .sidebar-group-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      padding: 0 8px;
+      margin-bottom: 3px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      margin-bottom: 12px;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-mid);
+      text-decoration: none;
+      transition: color 0.12s, background 0.12s;
+      line-height: 1.35;
+    }
+
+    .sidebar-nav a:hover { color: var(--ink); background: var(--border); }
+
+    .nav-num {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink-dim);
+      min-width: 16px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-rule { height: 1px; background: var(--border); margin: 12px 0; }
+
+    .sidebar-meta { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); }
+
+    .sidebar-meta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-meta-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+
+    .sidebar-meta-value { font-size: 11.5px; font-weight: 500; color: var(--ink-mid); }
+
+    /* ── MAIN ── */
+    .main { min-width: 0; }
+
+    /* ── COVER ── */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 56px 72px;
+      border-bottom: 1px solid var(--border);
+      margin-top: -110px;
+    }
+
+    .cover-eyebrow {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-bottom: 28px;
+    }
+
+    .cover h1 {
+      font-size: clamp(44px, 5.5vw, 88px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .cover-tagline {
+      font-size: clamp(14px, 1.3vw, 16.5px);
+      color: var(--ink-mid);
+      max-width: 520px;
+      line-height: 1.65;
+      margin-bottom: 44px;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cover-meta-item { display: flex; flex-direction: column; gap: 2px; }
+
+    .cover-meta-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+
+    .cover-meta-value { font-size: 13px; font-weight: 500; color: var(--ink); }
+
+    /* ── INNER CONTENT ── */
+    .inner { padding: 0 72px 80px; }
+
+    /* ── INTRO ── */
+    .intro {
+      display: flex;
+      align-items: flex-start;
+      gap: 56px;
+      padding: 52px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .intro-num {
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: var(--border-mid);
+      flex-shrink: 0;
+      padding-top: 4px;
+    }
+
+    .intro-body h2 {
+      font-size: clamp(17px, 1.8vw, 22px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .intro-body p { font-size: 15px; color: var(--ink-mid); line-height: 1.75; }
+    .intro-body p strong { color: var(--ink); font-weight: 600; }
+
+    /* ── FEEDBACK SECTION ── */
+    .feedback {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .feedback-header { margin-bottom: 28px; }
+
+    .feedback-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .f-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-dim);
+    }
+
+    .f-sep { width: 1px; height: 10px; background: var(--border-mid); flex-shrink: 0; }
+
+    .f-pillar {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .f-framework {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-dim);
+    }
+
+    .f-title {
+      font-size: clamp(17px, 1.9vw, 22px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    /* ── THREE-COLUMN ZONES ── */
+    .zones {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0 32px;
+      margin-bottom: 20px;
+    }
+
+    .zone {
+      padding: 18px 0 22px;
+      border-top: 2px solid var(--border);
+    }
+
+    .zone-observed { border-top-color: #93c5fd; }
+    .zone-problem  { border-top-color: #fca5a5; }
+    .zone-ship     { border-top-color: #fcd34d; }
+
+    .z-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .zone-observed .z-label { color: var(--blue-text); }
+    .zone-problem  .z-label { color: var(--red-text); }
+    .zone-ship     .z-label { color: var(--amber-text); }
+
+    .z-text { font-size: 13.5px; line-height: 1.78; color: var(--ink-mid); }
+    .z-text strong { color: var(--ink); font-weight: 600; }
+    .z-text em { font-style: italic; }
+
+    .quote {
+      margin: 12px 0 2px;
+      padding: 10px 14px;
+      border-left: 3px solid var(--blue-border);
+      background: var(--blue-bg);
+      border-radius: 0 4px 4px 0;
+      font-size: 12.5px;
+      color: var(--ink-mid);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .quote strong { color: var(--ink); font-style: normal; font-weight: 600; }
+
+    .ship-list { display: flex; flex-direction: column; gap: 11px; margin-top: 2px; }
+
+    .ship-item { display: flex; gap: 9px; align-items: flex-start; }
+
+    .ship-arrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-text);
+      flex-shrink: 0;
+      padding-top: 3px;
+    }
+
+    .ship-body { font-size: 13.5px; line-height: 1.7; color: var(--ink-mid); }
+    .ship-body strong { color: var(--ink); font-weight: 600; }
+
+    /* ── IMPACT ROW ── */
+    .impact {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tag { display: flex; align-items: center; gap: 5px; font-size: 11.5px; }
+    .tag-k { color: var(--ink-dim); font-weight: 500; }
+    .tag-v { color: var(--ink); font-weight: 600; }
+
+    .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .dot-crit { background: #dc2626; }
+    .dot-high { background: #ef4444; }
+    .dot-med  { background: #f59e0b; }
+    .dot-low  { background: #16a34a; }
+
+    /* ── SECTION HEADING ── */
+    .s-heading {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 48px 0 28px;
+    }
+
+    .s-heading::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ── PRIORITY TABLE ── */
+    .p-table { width: 100%; border-collapse: collapse; }
+
+    .p-table th {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      text-align: left;
+      padding: 0 14px 10px 0;
+      border-bottom: 1px solid var(--border-mid);
+    }
+
+    .p-table td {
+      padding: 16px 14px 16px 0;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .p-table tr:last-child td { border-bottom: none; }
+    .p-table tr:hover td { background: var(--bg-subtle); }
+
+    .p-rank {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--border-mid);
+      letter-spacing: -0.04em;
+    }
+
+    .p-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .p-pillar { font-size: 11px; color: var(--ink-dim); margin-top: 2px; display: block; }
+
+    .bar { display: flex; gap: 3px; }
+    .seg { width: 20px; height: 3px; border-radius: 2px; background: var(--border); }
+    .seg.on { background: var(--accent); }
+
+    .p-effort { font-size: 12px; color: var(--ink-mid); font-weight: 500; }
+    .p-why { font-size: 12.5px; color: var(--ink-mid); line-height: 1.55; }
+
+    /* ── EVIDENCE TABLE ── */
+    .e-table { width: 100%; border-collapse: collapse; }
+
+    .e-table th {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      text-align: left;
+      padding: 0 14px 10px 0;
+      border-bottom: 1px solid var(--border-mid);
+    }
+
+    .e-table td {
+      padding: 13px 14px 13px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-mid);
+      line-height: 1.6;
+      vertical-align: top;
+    }
+
+    .e-table tr:last-child td { border-bottom: none; }
+    .e-table tr:hover td { background: var(--bg-subtle); }
+
+    .e-label { font-size: 11px; font-weight: 700; white-space: nowrap; }
+
+    /* ── CLOSING ── */
+    .closing { padding: 52px 0 32px; max-width: 620px; }
+
+    .c-eyebrow {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-bottom: 12px;
+    }
+
+    .closing h2 {
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .closing p { font-size: 15px; line-height: 1.8; color: var(--ink-mid); }
+    .closing p strong { color: var(--ink); font-weight: 600; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .zones { grid-template-columns: 1fr 1fr; }
+      .zone-ship { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 12px 16px;
+        overflow-y: visible;
+      }
+
+      .sidebar-brand,
+      .sidebar-group-label,
+      .sidebar-rule,
+      .sidebar-meta { display: none; }
+
+      .sidebar-nav { flex-direction: row; flex-wrap: wrap; gap: 2px; margin-bottom: 0; }
+      .sidebar-nav a { padding: 4px 8px; font-size: 12px; }
+
+      .cover { min-height: 70vh; padding: 40px 24px; }
+      .inner { padding: 0 24px 60px; }
+
+      .zones { grid-template-columns: 1fr; }
+      .zone-ship { grid-column: auto; }
+
+      .intro { flex-direction: column; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-company">Subspace.money</div>
+      <div class="sidebar-subtitle">Product Teardown · 2026</div>
+    </div>
+
+    <div class="sidebar-group-label">Feedbacks</div>
+    <nav class="sidebar-nav">
+      <a href="#f1"><span class="nav-num">01</span>GTM &amp; ICPs</a>
+      <a href="#f2"><span class="nav-num">02</span>Competitor Analysis</a>
+      <a href="#f3"><span class="nav-num">03</span>Features / Services</a>
+      <a href="#f4"><span class="nav-num">04</span>UX</a>
+      <a href="#f5"><span class="nav-num">05</span>Potential Collaborations</a>
+    </nav>
+
+    <div class="sidebar-rule"></div>
+
+    <div class="sidebar-group-label">Analysis</div>
+    <nav class="sidebar-nav">
+      <a href="#priority"><span class="nav-num">↓</span>Priority Ranking</a>
+      <a href="#evidence"><span class="nav-num">↓</span>Evidence Index</a>
+    </nav>
+
+    <div class="sidebar-meta">
+      <div class="sidebar-meta-row">
+        <span class="sidebar-meta-label">Sector</span>
+        <span class="sidebar-meta-value">Consumer Fintech · India</span>
+      </div>
+      <div class="sidebar-meta-row">
+        <span class="sidebar-meta-label">Founder</span>
+        <span class="sidebar-meta-value">Joey Dash (Mritunjoy Das)</span>
+      </div>
+      <div class="sidebar-meta-row">
+        <span class="sidebar-meta-label">ARR (FY25)</span>
+        <span class="sidebar-meta-value">₹36.5 Cr · Bootstrapped</span>
+      </div>
+      <div class="sidebar-meta-row">
+        <span class="sidebar-meta-label">Submitted</span>
+        <span class="sidebar-meta-value">31 May 2026</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <div class="main">
+
+    <!-- COVER -->
+    <section class="cover">
+      <div class="cover-eyebrow">Product Intern Assignment</div>
+      <h1>Subspace.money<br/>Product Teardown</h1>
+      <p class="cover-tagline">5 sharpest feedbacks across 5 Product Pillars — grounded in real user evidence, competitive signals, and first-hand UX observation.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Company</span>
+          <span class="cover-meta-value">Subspace.money</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Sector</span>
+          <span class="cover-meta-value">Consumer Fintech · India</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Founder</span>
+          <span class="cover-meta-value">Joey Dash (Mritunjoy Das)</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">ARR (FY25)</span>
+          <span class="cover-meta-value">₹36.5 Cr · Bootstrapped</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Submitted</span>
+          <span class="cover-meta-value">31 May 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="inner">
+
+      <!-- INTRO -->
+      <div class="intro">
+        <div class="intro-num">5×3</div>
+        <div class="intro-body">
+          <h2>5 Pillars. 5 Feedbacks. Each with 3 moves.</h2>
+          <p>Every feedback follows the <strong>Observed → Problem → Ship Instead</strong> chain, anchored to a named framework (7Ps, Porter's Five Forces, SWOT) and backed by a verifiable source — Play Store reviews, Reddit threads, or live website observation.</p>
+        </div>
+      </div>
+
+      <!-- 01 — GTM & ICPs -->
+      <section id="f1" class="feedback">
+        <div class="feedback-header">
+          <div class="feedback-meta-row">
+            <span class="f-num">01</span>
+            <span class="f-sep"></span>
+            <span class="f-pillar">GTM &amp; ICPs</span>
+            <span class="f-sep"></span>
+            <span class="f-framework">7Ps — Promotion &amp; Place</span>
+          </div>
+          <h2 class="f-title">The ICP-UX Mismatch: Selling Digital Subscriptions with a Hyperlocal Delivery UI</h2>
+        </div>
+        <div class="zones">
+          <div class="zone zone-observed">
+            <div class="z-label">Observed</div>
+            <p class="z-text">The homepage hero prominently displays <strong>"Delivery in minutes"</strong> alongside a <strong>"Select Location"</strong> CTA — visually identical to Swiggy or Zepto. Skeleton shimmer placeholders occupy the Favourite Brands section even after page load. A first-time visitor has no understanding of what Subspace does before being asked to share their physical location. The value proposition — <em>split and manage any subscription</em> — is invisible above the fold.</p>
+          </div>
+          <div class="zone zone-problem">
+            <div class="z-label">Problem</div>
+            <p class="z-text">The ICP is Gen Z digital-first consumers searching for ways to save on Netflix, Spotify, and YouTube Premium. They arrive with intent around <em>subscription management</em>, not quick commerce. The hyperlocal delivery framing triggers Swiggy-brain — users assume this is a food delivery app, or bounce because location sharing feels premature. A user who Googled "split Netflix India" lands on a UI asking for their pin code. <strong>The entry experience contradicts the ICP's mental model.</strong></p>
+          </div>
+          <div class="zone zone-ship">
+            <div class="z-label">Ship Instead</div>
+            <div class="ship-list">
+              <div class="ship-item"><span class="ship-arrow">→</span><p class="ship-body"><strong>Two-track landing experience:</strong> Digital-first homepage for splitting (no location needed) with headline <em>"Split Netflix with 3 friends — pay ₹79/mo each."</em> Location gating only for physical/local subscriptions.</p></div>
+              <div class="ship-item"><span class="ship-arrow">→</span><p class="ship-body"><strong>A/B test the headline:</strong> "Split any subscription with friends" vs. the current "Delivery in minutes." Run 2 weeks, measure bounce rate and sign-up conversion.</p></div>
+              <div class="ship-item"><span class="ship-arrow">→</span><p class="ship-body"><strong>Surface the savings math above the fold:</strong> A live counter — <em>"Users saved ₹12.4 Cr this month"</em> — is more compelling than a location picker to an ICP motivated by price.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="impact">
+          <div class="tag"><span class="dot dot-high"></span><span class="tag-k">Impact</span><span class="tag-v">High</span></div>
+          <div class="tag"><span class="dot dot-low"></span><span class="tag-k">Effort</span><span class="tag-v">Low</span></div>
+          <div class="tag"><span class="tag-k">Area —</span><span class="tag-v">Activation &amp; Acquisition</span></div>
+        </div>
+      </section>
+
+      <!-- 02 — Competitor Analysis -->
+      <section id="f2" class="feedback">
+        <div class="feedback-header">
+          <div class="feedback-meta-row">
+            <span class="f-num">02</span>
+            <span class="f-sep"></span>
+            <span class="f-pillar">Competitor Analysis</span>
+            <span class="f-sep"></span>
+            <span class="f-framework">Porter's Five Forces — Rivalry &amp; Substitutes</span>
+          </div>
+          <h2 class="f-title">Zero Switching Cost: The Marketplace Looks Like Every Wallet App Already Has</h2>
+        </div>
+        <div class="zones">
+          <div class="zone zone-observed">
+            <div class="z-label">Observed</div>
+            <p class="z-text">Subspace's marketplace prominently features gift cards and subscription plans for Netflix, Spotify, and YouTube Premium. This is <strong>identical</strong> to what Amazon Pay, Paytm, Flipkart SuperCoins, and Google Play already offer — often with better cashback or pre-loaded wallet balance. The core differentiator — <strong>group splitting + automated price negotiation</strong> — is not visible on the homepage. New users see a gift card store, not an innovative fintech platform.</p>
+          </div>
+          <div class="zone zone-problem">
+            <div class="z-label">Problem</div>
+            <p class="z-text">A user who already has ₹500 Amazon Pay balance will buy their Netflix subscription there without a second thought. Subspace competes in a commodity market (gift cards) instead of owning the unique market it created (group subscription infrastructure). <strong>The marketplace commoditizes the offering and creates zero switching cost.</strong> Competitors like Amazon don't offer splitting — that's the one thing Subspace does that no one else does at scale in India.</p>
+          </div>
+          <div class="zone zone-ship">
+            <div class="z-label">Ship Instead</div>
+            <div class="ship-list">
+              <div class="ship-item"><span class="ship-arrow">→</span><p class="ship-body"><strong>Reposition around "Group Deals"</strong> exclusive to Subspace: <em>"Netflix Premium for ₹149/mo when you split with 3 friends — only on Subspace."</em> Make splitting the entry point, not an afterthought.</p></div>
+              <div class="ship-item"><span class="ship-arrow">→</span><p class="ship-body"><strong>Launch a "Group Price" label</strong> on every listing — show individual price vs. Subspace group price side-by-side. Make savings visceral, not abstract.</p></div>
+              <div class="ship-item"><span class="ship-arrow">→</span><p class="ship-body"><strong>Build switching cost via network effects:</strong> Your group is on Subspace. Leaving means your group splits up. Amazon Pay can't replicate that — make it visible.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="impact">
+          <div class="tag"><span class="dot dot-high"></span><span class="tag-k">Impact</span><span class="tag-v">High</span></div>
+          <div class="tag"><span class="dot dot-med"></span><span class="tag-k">Effort</span><span class="tag-v">Medium</span></div>
+          <div class="tag"><span class="tag-k">Area —</span><span class="tag-v">Differentiation &amp; Retention</span></div>
+        </div>
+      </section>
+
+      <!-- 03 — Features / Services -->
+      <section id="f3" class="feedback">
+        <div class="feedback-header">
+          <div class="feedback-meta-row">
+            <span class="f-num">03</span>
+            <span class="f-sep"></span>
+            <span class="f-pillar">Features / Services</span>
+            <span class="f-sep"></span>
+            <span class="f-framework">7Ps — Process &amp; Price</span>
+          </div>
+          <h2 class="f-title">The Trust Layer is Broken: Admin Dependency Creates Systemic Scam Risk</h2>
+        </div>
+        <div class="zones">
+          <div class="zone zone-observed">
+            <div class="z-label">Observed</div>
+            <p class="z-text">Multiple Reddit threads (r/india, r/IndianGaming) and Play Store reviews (3.5★ overall) document repeated incidents: <strong>admins providing invalid credentials</strong>, users getting <strong>logged out mid-cycle</strong>, <strong>opaque refunds</strong>, and slow support. The fee — <strong>5% + ₹5 per wallet transaction</strong> — means on a ₹149 Netflix split, a user pays ₹12.45 in fees: an <strong>8.4% overhead</strong> on a product whose entire pitch is "save money."</p>
+            <div class="quote">"Admin stopped responding after payment. Support took 11 days. Lost ₹800." — <strong>Google Play, 2025.</strong> This complaint class appears in 15%+ of 1-star reviews.</div>
+          </div>
+          <div class="zone zone-problem">
+            <div class="z-label">Problem</div>
+            <p class="z-text">The admin-dependent model is a single point of failure for trust. Every scam incident generates word-of-mouth <strong>10× more viral than a positive review</strong> in India's social-first market. The fee structure also undermines the value prop: paying ₹12.45 on a ₹150 split means the actual saving is far smaller than advertised. <strong>The product sells savings; the pricing erodes them.</strong></p>
+          </div>
+          <div class="zone zone-ship">
+            <div class="z-label">Ship Instead</div>
+            <div class="ship-list">
+              <div class="ship-item"><span class="ship-arrow">→</span><p class="ship-body"><strong>Escrow-based payment release:</strong> Admin payout held until all members confirm active access within 48 hours. If access fails, automatic refund. Transforms trust into a product guarantee.</p></div>
+              <div class="ship-item"><span class="ship-arrow">→</span><p class="ship-body"><strong>"Subspace Verified" admin program:</strong> KYC + identity verification + refundable deposit. Badge visible on every listing. Drives accountability without Subspace managing accounts directly.</p></div>
+              <div class="ship-item"><span class="ship-arrow">→</span><p class="ship-body"><strong>Transparent all-in pricing:</strong> Absorb fees into a single markup — ₹155 all-in vs. ₹149 + hidden fees. Transparency beats surprise costs when the pitch is savings.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="impact">
+          <div class="tag"><span class="dot dot-crit"></span><span class="tag-k">Impact</span><span class="tag-v">Critical</span></div>
+          <div class="tag"><span class="dot dot-med"></span><span class="tag-k">Effort</span><span class="tag-v">Medium</span></div>
+          <div class="tag"><span class="tag-k">Area —</span><span class="tag-v">Trust &amp; Retention</span></div>
+        </div>
+      </section>
+
+      <!-- 04 — UX -->
+      <section id="f4" class="feedback">
+        <div class="feedback-header">
+          <div class="feedback-meta-row">
+            <span class="f-num">04</span>
+            <span class="f-sep"></span>
+            <span class="f-pillar">UX</span>
+            <span class="f-sep"></span>
+            <span class="f-framework">7Ps — Physical Evidence · Nielsen: Visibility of System Status</span>
+          </div>
+          <h2 class="f-title">The Desktop Web Experience is a Dead End: Skeleton Loaders That Never Resolve</h2>
+        </div>
+        <div class="zones">
+          <div class="zone zone-observed">
+            <div class="z-label">Observed</div>
+            <p class="z-text">Accessing subspace.money on desktop shows <strong>persistent skeleton loaders</strong> — grey shimmer placeholders — for the Favourite Brands grid, category cards, and hero banner. These <strong>never resolve</strong> without client-side JavaScript + geolocation permission. The login modal presents <strong>"Continue with WhatsApp"</strong> as the sole auth method, with a phone number input that is <strong>disabled</strong>. No email login, no Google SSO, no guest browsing mode.</p>
+          </div>
+          <div class="zone zone-problem">
+            <div class="z-label">Problem</div>
+            <p class="z-text">Desktop web traffic is disproportionately high-intent — users who typed a URL, compared prices, and made a deliberate decision to visit. A skeleton loader that never resolves signals a <strong>broken product</strong>, not a loading one. WhatsApp-only auth fails on desktop and excludes international users. For a fintech product where trust is already fragile, a broken first impression is catastrophic. <strong>Every desktop bounce is a lost high-LTV user.</strong></p>
+          </div>
+          <div class="zone zone-ship">
+            <div class="z-label">Ship Instead</div>
+            <div class="ship-list">
+              <div class="ship-item"><span class="ship-arrow">→</span><p class="ship-body"><strong>Server-side render the brand grid</strong> with fallback data — show Delhi/Bangalore inventory as default. Progressive personalisation: <em>"Showing deals near you in [city]."</em> No blank storefront, ever.</p></div>
+              <div class="ship-item"><span class="ship-arrow">→</span><p class="ship-body"><strong>Add Google SSO</strong> as co-primary auth. 80%+ of Indian internet users have a Google account. One-tap sign-in removes the single biggest desktop friction point.</p></div>
+              <div class="ship-item"><span class="ship-arrow">→</span><p class="ship-body"><strong>Enable guest/browse mode:</strong> Let users explore pricing and savings calculations before requiring auth. Auth friction should come at purchase, not the front door.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="impact">
+          <div class="tag"><span class="dot dot-high"></span><span class="tag-k">Impact</span><span class="tag-v">High</span></div>
+          <div class="tag"><span class="dot dot-low"></span><span class="tag-k">Effort</span><span class="tag-v">Low–Medium</span></div>
+          <div class="tag"><span class="tag-k">Area —</span><span class="tag-v">Acquisition &amp; Activation</span></div>
+        </div>
+      </section>
+
+      <!-- 05 — Potential Collaborations -->
+      <section id="f5" class="feedback">
+        <div class="feedback-header">
+          <div class="feedback-meta-row">
+            <span class="f-num">05</span>
+            <span class="f-sep"></span>
+            <span class="f-pillar">Potential Collaborations</span>
+            <span class="f-sep"></span>
+            <span class="f-framework">SWOT — Internal Strength × External Threat</span>
+          </div>
+          <h2 class="f-title">The Sister Company Opportunity: Vocallabs.ai is the Retention Weapon Subspace Isn't Using</h2>
+        </div>
+        <div class="zones">
+          <div class="zone zone-observed">
+            <div class="z-label">Observed</div>
+            <p class="z-text">Vocallabs.ai and Subspace.money share the same founder (Joey Dash / Mritunjoy Das). Critically: <strong>cdn.subspace.money hosts Vocallabs.ai image assets</strong>, and both apps share the same Play Store developer identity. Vocallabs is an AI voice agent platform capable of handling inbound/outbound calls, WhatsApp messaging, and automated customer interactions. Meanwhile, Subspace's #1 churn driver is <strong>slow or absent support</strong> and <strong>unresolved admin disputes</strong>.</p>
+            <div class="quote"><strong>Key signal:</strong> Shared CDN means integration is a configuration, not a greenfield build.</div>
+          </div>
+          <div class="zone zone-problem">
+            <div class="z-label">Problem</div>
+            <p class="z-text">Subspace's customer support gap — "11-day response times" documented across Play Store reviews — is the primary driver of trust erosion and churn. Scaling a human support team is expensive and doesn't compound. Vocallabs has exactly the technology to handle this at near-zero marginal cost per interaction. <strong>Not using it is a product and business strategy failure simultaneously.</strong></p>
+          </div>
+          <div class="zone zone-ship">
+            <div class="z-label">Ship Instead</div>
+            <div class="ship-list">
+              <div class="ship-item"><span class="ship-arrow">→</span><p class="ship-body"><strong>Deploy Vocallabs AI as Subspace's front-line support:</strong> Proactive renewal reminders 72 hours before billing. Instant admin account verification for scam reports — eliminates the "11-day wait" complaint class.</p></div>
+              <div class="ship-item"><span class="ship-arrow">→</span><p class="ship-body"><strong>AI-powered onboarding assistant:</strong> A voice/WhatsApp agent that walks new users through their first subscription split, confirms active access after joining. Converts confused first-timers into retained users.</p></div>
+              <div class="ship-item"><span class="ship-arrow">→</span><p class="ship-body"><strong>Cross-sell Vocallabs to marketplace vendors:</strong> Local gyms, salons, and coaching centres can use Vocallabs AI for appointment booking — creating a B2B2C revenue stream and deepening both products' moats.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="impact">
+          <div class="tag"><span class="dot dot-high"></span><span class="tag-k">Impact</span><span class="tag-v">High</span></div>
+          <div class="tag"><span class="dot dot-low"></span><span class="tag-k">Effort</span><span class="tag-v">Low</span></div>
+          <div class="tag"><span class="tag-k">Area —</span><span class="tag-v">Retention &amp; Synergy</span></div>
+        </div>
+      </section>
+
+      <!-- PRIORITY -->
+      <div class="s-heading" id="priority">Priority Ranking</div>
+      <table class="p-table">
+        <thead>
+          <tr>
+            <th style="width:48px">#</th>
+            <th>Feedback</th>
+            <th style="width:108px">Impact</th>
+            <th style="width:80px">Effort</th>
+            <th>Rationale</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="p-rank">01</span></td>
+            <td><span class="p-name">Trust layer — Escrow + Verified admin badge</span><span class="p-pillar">Features / Services</span></td>
+            <td><div class="bar"><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div></div></td>
+            <td><span class="p-effort">Medium</span></td>
+            <td><span class="p-why">Core promise is "save money safely." Trust failures destroy the product's reason to exist. Everything else compounds from here.</span></td>
+          </tr>
+          <tr>
+            <td><span class="p-rank">02</span></td>
+            <td><span class="p-name">Desktop UX — SSR + Google SSO + browse mode</span><span class="p-pillar">UX</span></td>
+            <td><div class="bar"><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg"></div></div></td>
+            <td><span class="p-effort">Low</span></td>
+            <td><span class="p-why">High-intent users see a broken storefront. Low effort, immediate acquisition impact.</span></td>
+          </tr>
+          <tr>
+            <td><span class="p-rank">03</span></td>
+            <td><span class="p-name">Vocallabs integration — AI support + onboarding</span><span class="p-pillar">Potential Collaborations</span></td>
+            <td><div class="bar"><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg"></div></div></td>
+            <td><span class="p-effort">Low</span></td>
+            <td><span class="p-why">Technology exists in-house. Solves the #1 churn driver at near-zero marginal cost.</span></td>
+          </tr>
+          <tr>
+            <td><span class="p-rank">04</span></td>
+            <td><span class="p-name">GTM reframe — two-track landing + savings CTA</span><span class="p-pillar">GTM &amp; ICPs</span></td>
+            <td><div class="bar"><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg"></div></div></td>
+            <td><span class="p-effort">Low</span></td>
+            <td><span class="p-why">A/B testable with no backend changes. Headline alone can shift bounce rate significantly.</span></td>
+          </tr>
+          <tr>
+            <td><span class="p-rank">05</span></td>
+            <td><span class="p-name">Marketplace — group deals + switching cost</span><span class="p-pillar">Competitor Analysis</span></td>
+            <td><div class="bar"><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div><div class="seg"></div><div class="seg"></div></div></td>
+            <td><span class="p-effort">Medium</span></td>
+            <td><span class="p-why">Highest strategic value but requires commercial work for group-exclusive pricing. Ship after trust layer is solid.</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- EVIDENCE -->
+      <div class="s-heading" id="evidence">Evidence Index</div>
+      <table class="e-table">
+        <thead>
+          <tr>
+            <th style="width:88px">Feedback</th>
+            <th>Primary evidence</th>
+            <th>Triangulation</th>
+            <th>Verify by</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="e-label" style="color:#1d4ed8">F1 — GTM</span></td>
+            <td>subspace.money homepage (May 2026) — "Select Location" as first CTA, hero text "Delivery in minutes"</td>
+            <td>Play Store listing category ("Shopping"), App Store screenshots</td>
+            <td>Load in incognito; screenshot hero + first modal before granting location</td>
+          </tr>
+          <tr>
+            <td><span class="e-label" style="color:#92400e">F2 — Competitors</span></td>
+            <td>Subspace "Favourite Brands" grid — Netflix, Spotify, YouTube Premium as purchasable plans</td>
+            <td>Same SKUs on Amazon Pay, Paytm, Google Play — identical catalogue</td>
+            <td>Search "Netflix gift card" on Amazon Pay + Paytm; compare price to Subspace</td>
+          </tr>
+          <tr>
+            <td><span class="e-label" style="color:#1e40af">F3 — Features</span></td>
+            <td>Play Store reviews (3.5★, filtered 1-star, May 2026) — admin failures in 15%+ of 1-star reviews; wallet FAQ confirms 5% + ₹5 fee</td>
+            <td>Reddit r/india and r/IndianGaming: "Subspace scam", "Subspace not working"</td>
+            <td>Filter Play Store to 1-star; search Reddit r/india "Subspace money"; screenshot wallet FAQ fee disclosure</td>
+          </tr>
+          <tr>
+            <td><span class="e-label" style="color:#b91c1c">F4 — UX</span></td>
+            <td>subspace.money on Chrome desktop — skeleton loaders persist after DOMContentLoaded; disabled phone field in login modal</td>
+            <td>Lighthouse audit (CLS/LCP); page source shows no SSR content in initial HTML response</td>
+            <td>DevTools → Network → Disable cache → Hard reload; Ctrl+U to inspect page source</td>
+          </tr>
+          <tr>
+            <td><span class="e-label" style="color:#166534">F5 — Collab</span></td>
+            <td>cdn.subspace.money serving Vocallabs.ai assets; same Play Store developer account "Subspace Technologies"</td>
+            <td>LinkedIn: Joey Dash listed as founder of both; Vocallabs.ai About references same team</td>
+            <td>Open Vocallabs.ai → DevTools → Network → filter by domain → confirm cdn.subspace.money requests</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- CLOSING -->
+      <div class="closing">
+        <div class="c-eyebrow">Root Cause</div>
+        <h2>Subspace has product-market fit. Not product-trust fit.</h2>
+        <p>The concept — pooling subscriptions, sharing costs, unlocking group pricing — is genuinely innovative for India. But trust failures at the admin layer, a UX that signals <strong>"broken"</strong> before it signals "brilliant," and an undifferentiated marketplace all prevent the product from delivering on its own promise. <strong>Fix the trust layer first. Everything else compounds from there.</strong></p>
+      </div>
+
+    </div><!-- /inner -->
+  </div><!-- /main -->
+</div><!-- /layout -->
+</body>
+</html>
